@@ -25,7 +25,7 @@ metadata:
     Self-hosted Supabase — open source Firebase alternative with PostgreSQL
     database, authentication, instant APIs, realtime subscriptions, storage, and
     Studio dashboard.
-  version: "3.3"
+  version: "3.4"
   category: Databases
   tags: [supabase, database, auth, storage, realtime, api, postgres]
   documentation: https://supabase.com/docs/guides/self-hosting
@@ -158,6 +158,9 @@ instance:
       runAsGroup: 101
       computePlan: medium
       minComputePlan: medium
+      # Sized below medium on purpose: 250m is the limit and what is billed; it
+      # reserves 50m on its node (it idles far below that) and bursts to 250m.
+      cpuRequest: 50m
       cpu: 250m
       memory: 1Gi
       containers:
